@@ -35,8 +35,6 @@ Pin List:
 
 > The chip packaging is QFP-64 so the burning socket is needed to "extend" the chip's leads to a prototype or probe-able pins by certain cables, such as jumper cables. 
 
-> To be tested: QFP-64 Chip
-
 ## Procedures
 - ESD Diode Test
 - Short/Buzzer Test
@@ -44,12 +42,17 @@ Pin List:
 - Truth Table/Functional Test
 
 ### Chip Placement on the Burning Socket
-Please this figure below to place the QFP-64 chip with correct orientation of the burning socket.
+Please see this figure below to place the QFP-64 chip with correct orientation of the burning socket.
+
+![Chip Placement on the Burning Socket](../figures/Symbelleuit_Chipathon-2025-Lab-Procedure_Burning-Socket-Placement.drawio.png)
+*Fig. 1 Chip Placement on the Burning Socket*
 
 Equipment:
 - QFP-64/LQFP-64/TQFP-64 Burning Socket
 - QFP-64 Chip
 - Jumper Cables
+
+> The burning socket used for this procedure is an **QFP-64/LQFP-64/TQFP-64 burning socket** from **Syalis Electrical**. **Be aware** that the burning socket **model** maybe **differ** from another brand or existing ODM/OEM!
 
 Procedure:
 1. Prepare the burning socket
@@ -63,7 +66,8 @@ Equipment:
 - RIGOL Benchtop Digital Multimeter (DMM)
 - A Banana Plug-Alligator Clip with Red and Black Color
 
-![../figures/Symbelleuit_Chipathon-2025_ESD-Diode.drawio.png][ESD Diode Test Procedure]
+![ESD Diode Test Procedure](../figures/Symbelleuit_Chipathon-2025_ESD-Diode.drawio.png)
+*Fig. 2 ESD Diode Test Procedure*
 
 Procedure:
 1. Setup your DMM with the right color connectivity (Red input header to red port with "V/$\Omega$/Buzzer", black input header to ground port) and change the operating mode to diode mode
@@ -90,6 +94,8 @@ Procedure:
 ### Functional Test
 Please use this truth table of the digital comparator to check its functionality.
 
+*Table 1 Symbelleuit's Chip Truth Table (Appicable to 1x or 2x)*
+
 | Condition | A (Input) | B (Input) | L: A\<B (Output) | E: A=B (Output) | G: A\>B (Output) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0 V | 0 V | 0 V | VDD | 0 V |
@@ -100,7 +106,32 @@ Please use this truth table of the digital comparator to check its functionality
 Equipment:
 - RIGOL Benchtop Digital Multimeter (DMM)
 - RIGOL DP832: Programmable DC Power Supply
-- A Banana Plug-Alligator Clip with Red and Black Color
+- A Banana Plug-Alligator Cable with Red and Black Color
+
+> Before starting the functional test, please configure the power supply to have these parameters to **power up the chip**:
+> - Voltage set: \(V_{DD}\)
+> - Current set: \(0.002 A\) (\(2 mA\)) or lower
+> - Voltage limit set (OVP): \(V_{DD}+(0.1 - 0.3V)\)
+> - Current limit set (OCP): \(0.002 + (0.001 - 0.003)A\) or \(3-6mA\)
+
+> Before starting the functional test, please configure the power supply to have these parameters for **input pins**:
+> - Voltage set: \(V_{DD}\)
+> - Current set: \(0 A\)
+> - Voltage limit set (OVP): \(V_{DD}+(0.1 - 0.3V)\)
+> - Current limit set (OCP): \(0 + (0.001 - 0.003)A\) or \(1-3mA\)
 
 Procedure:
+1. Turn on the power supply and the DMM
+2. Please set the order of the power supply outputs according to your convenience and determine which one is for powering up the chip and which outputs are input pins for the chip
+3. Configure the voltage and current parameters of each power supply output
+4. Set the DMM mode to voltage measurement
+5. Plug in banana plug-alligator cables with red and black color to each power supply output and DMM
+6. Clip each banana plug-alligator cable from the power supply to the corresponding power pins (\(V_{DD}\) and \(V_{SS}\)) and input pins then clip the banana plug-alligator cable from the DMM to an arbitrary output pin
+7. Check the functionality of the chip for each condition from the truth table
+> - To **provide \(0V\)** to input pins, **turn off the power supply output** (Not the power supply)
+> - Ensure that **all grounds** from DMM and power supply are **connected together**
 
+## Future Procedures
+- Detailed timing analysis
+- Dynamic power measurement
+- Other parameters based on .lib files of the tested standard cells
